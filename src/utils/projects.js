@@ -16,15 +16,15 @@ export const projData = [
   {
     route: '/proptech',
     image: {
-      src: 'proptech/app-mockup.png',
-      alt: 'Design for a property management system',
+      src: 'proptech/cover.webp',
+      alt: 'Payment matching in the property management software',
     },
     name: 'Property Management Software',
-    slogan: 'Creating clear software for property management',
-    clients: ['N3XTUP', 'UG Phillipp GmbH'],
-    task: 'UX/UI Design',
+    slogan: 'From a long wish list to a first release',
+    clients: ['N3XTUP', 'UG Philipp Immobilien'],
+    task: 'Requirements Engineering',
     industry: 'PropTech',
-    date: '2025-2026',
+    date: 'Feb 2025 – Sep 2026',
   },
   {
     route: '/scenariomanager',

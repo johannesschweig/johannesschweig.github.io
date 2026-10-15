@@ -28,7 +28,7 @@
               <span class="flex items-center justify-center w-9 h-9 bg-zinc-900 text-white text-sm font-semibold shrink-0">JS</span>
               <span class="text-zinc-900 font-medium">Johannes Schweig</span>
             </div>
-            <p class="text-zinc-500 max-w-xs mb-4">IT Business Analyst &amp; Interim Product Owner helping teams turn ambiguous requirements into shippable products.</p>
+            <p class="text-zinc-500 max-w-xs mb-4">IT Business Analyst &amp; Interim Product Owner helping teams turn complex requirements into clear, buildable products.</p>
             <div class="flex gap-3">
               <a href="https://linkedin.com/in/jschweig" aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center transition-colors">
                 <LinkedinIcon class="w-4 h-4 fill-zinc-600" />

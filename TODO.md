@@ -1,10 +1,9 @@
 # TODO
-- po content
-    - proptech case
-- proptech: redo personas illustration and create mvp illustration
 
 # DONE
 see commit history for changes. Automatic deploy from main with github actions
+## 4.1.0
+- proptech case rewritten as requirements engineering case (design part removed, new figures and app screenshots)
 ## 4.0.0
 - po content change & redesign
 ## 3.8.0
