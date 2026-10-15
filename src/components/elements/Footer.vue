@@ -48,7 +48,7 @@
           <div>
             <h3 class="text-xs font-medium tracking-widest text-zinc-500 uppercase mb-4">Contact</h3>
             <a href="mailto:hello@johannesschweig.de" class="greylink">hello@johannesschweig.de</a>
-            <a href="/legal" class="greylink">Imprint/Impressum</a>
+            <router-link to="/legal" class="greylink">Imprint/Impressum</router-link>
           </div>
         </div>
         <div class="h-px bg-zinc-900/10"></div>

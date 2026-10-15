@@ -10,7 +10,7 @@
         Case studies in B2B SaaS, PropTech & Healthcare IT
       </h2>
       <div class='grid grid-cols-1 md:grid-cols-2 gap-8 mb-24'>
-        <ProjectPreview v-for='e in routes' :key='e.id' :projProps='e' />
+        <ProjectPreview v-for='e in routes' :key='e.route' :projProps='e' />
       </div>
     </div>
   </div>
@@ -23,12 +23,6 @@ import { projData } from '@/utils/projects.js'
 export default {
   components: {
     ProjectPreview,
-  },
-  data() {
-    return {
-      // whether to display all projects
-      projectsClicked: 0
-    }
   },
   computed: {
     routes() {

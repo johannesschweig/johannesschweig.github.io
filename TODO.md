@@ -1,9 +1,6 @@
 # TODO
 - po content
-    - about page: styling and content
-    - pms case
     - proptech case
-    - hero section: more design fidelity, smaller text leading, remove send icon
 - proptech: redo personas illustration and create mvp illustration
 
 # DONE

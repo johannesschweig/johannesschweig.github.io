@@ -2,17 +2,15 @@ import { fileURLToPath } from 'node:url'
 import { mergeConfig, defineConfig, configDefaults } from 'vitest/config'
 import viteConfig from './vite.config'
 
+// the '@' alias and plugins (vue, svg loader) come from vite.config.js
 export default mergeConfig(
   viteConfig,
   defineConfig({
     test: {
       environment: 'jsdom',
+      globals: true,
       exclude: [...configDefaults.exclude, 'e2e/*'],
       root: fileURLToPath(new URL('./', import.meta.url))
     },
-    resolve: {
-      alias: [{ find: "@", replacement: resolve(__dirname, "./src") }],
-      extensions: ['*', '.js', '.vue', '.json']
-    }
   }),
 )

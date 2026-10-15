@@ -3,7 +3,7 @@
     <div class='responsive pt-12 pb-16 md:pt-20'>
       <div>
         <div class="rounded-3xl overflow-hidden aspect-4/5">
-          <img class="w-full h-full object-cover" :src="buildURL('bio/portrait.jpg')" />
+          <img class="w-full h-full object-cover" :src="buildURL('bio/portrait.jpg')" alt="Johannes Schweig pitching a session at a barcamp, standing in front of a screen and gesturing while the audience listens" />
         </div>
         <div class='pt-3 text-xs text-zinc-500'><a class="hover:text-zinc-900 transition-colors" href="https://dirkmurschall.de/">Image by Dirk Murschall</a></div>
       </div>

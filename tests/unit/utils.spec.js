@@ -1,78 +1,56 @@
-import { projData, namedRoutes, activeRoutes } from '@/utils/projects.js'
-import { getProjectNameFromRoute, getPreviousNextProjects } from '@/utils/index.js'
+import { projData, projectRoutes } from '@/utils/projects.js'
+import { getProjectNameFromRoute, buildURL } from '@/utils/index.js'
+import router from '@/router'
 
 // required props for projects
-const requiredProps = ['route', 'image', 'name', 'slogan', 'clients', 'task', 'date', 'active' ]
+const requiredProps = ['route', 'image', 'name', 'slogan', 'clients', 'task', 'industry', 'date']
+
+const assets = import.meta.glob('/src/assets/**/*')
+
+describe('utils/projects.js', () => {
+  it('defines all required props for every project', () => {
+    projData.forEach(p => {
+      requiredProps.forEach(prop => expect(p, `${p.route}: ${prop}`).toHaveProperty(prop))
+      expect(p.image).toHaveProperty('src')
+      expect(p.image).toHaveProperty('alt')
+      expect(Array.isArray(p.clients)).toBe(true)
+    })
+  })
+
+  it('has a router entry for every project route', () => {
+    projData.forEach(p => {
+      const matched = router.resolve(p.route).matched
+      expect(matched.length, p.route).toBeGreaterThan(0)
+      expect(matched[0].name, p.route).not.toBe('bad-not-found')
+    })
+  })
+
+  it('lists all project routes plus the landing page', () => {
+    expect(projectRoutes).toEqual([...projData.map(p => p.route), '/'])
+  })
+})
 
 describe('utils/index.js', () => {
-  it('returns names to routes', () => {
-    // check project routes
-    for (let i = 0; i < projData.length; i++) {
-      requiredProps.forEach(p => expect(projData[i].hasOwnProperty(p)).toEqual(true))
-      expect(getProjectNameFromRoute(projData[i].route)).toEqual(projData[i].name)
-      expect(getProjectNameFromRoute(projData[i].route + '/')).toEqual(projData[i].name)
-    }
-    // check 404
-    expect(getProjectNameFromRoute('foo')).toEqual('404')
-    // check root
-    expect(getProjectNameFromRoute('/')).toEqual('Portfolio')
-    // check legal
-    expect(getProjectNameFromRoute('/legal')).toEqual('Legal')
+  it('returns the project for a route, with or without trailing slash', () => {
+    projData.forEach(p => {
+      expect(getProjectNameFromRoute(p.route)).toEqual(p)
+      expect(getProjectNameFromRoute(p.route + '/')).toEqual(p)
+    })
   })
 
-  it('returns previous and next projects', () => {
-    // check active routes
-    let previousNext
-    for (let i = 0; i < activeRoutes.length; i++) {
-      let previous = i - 1 === -1 ? activeRoutes.slice(-1)[0] : activeRoutes[i - 1]
-      previous = { route: previous.route, name: previous.name }
-      let next = i + 1 >= activeRoutes.length ? activeRoutes[0] : activeRoutes[i + 1]
-      next = { route: next.route, name: next.name }
-
-      previousNext = {
-        previous, 
-        next
-      }
-      expect(getPreviousNextProjects(activeRoutes[i].route)).toEqual(previousNext)
-    }
-
-    // inactive routes and unknown routes
-    let inactiveRoutes = projData.filter(e => !e.active).concat([{ route: 'foo' }])
-    // previous = last, next = first
-    previousNext = {
-      previous: {
-        route: activeRoutes.slice(-1)[0].route,
-        name: activeRoutes.slice(-1)[0].name,
-      },
-      next: {
-        route: activeRoutes[0].route,
-        name: activeRoutes[0].name,
-      }
-    }
-    for (let i = 0; i < inactiveRoutes.length; i++) {
-      expect(getPreviousNextProjects(inactiveRoutes[i].route)).toEqual(previousNext)
-    }
+  it('returns "404" for unknown routes', () => {
+    expect(getProjectNameFromRoute('/foo')).toEqual('404')
+    expect(getProjectNameFromRoute('/')).toEqual('404')
   })
 
-  it('returns active routes', () => {
-    for (let i = 0; i < activeRoutes.length; i++) {
-      expect(activeRoutes[i].active).toEqual(true)
-    }
+  it('builds asset URLs from paths relative to src/assets', () => {
+    expect(buildURL('pms/hero.webp')).toContain('/src/assets/pms/hero.webp')
   })
 
-  it('returns named routes', () => {
-    // contains root and legal route
-    for (let i = 0; i < namedRoutes.length; i++) {
-      expect(namedRoutes[i].hasOwnProperty('name')).toEqual(true)
-      expect(namedRoutes[i].hasOwnProperty('route')).toEqual(true)
-      // root route
-      if (namedRoutes[i].route === '/') {
-        expect(namedRoutes[i].name).toEqual('Portfolio')
-      }
-      // legal route
-      if (namedRoutes[i].route === '/legal') {
-        expect(namedRoutes[i].name).toEqual('Legal')
-      }
-    }
+  it('finds every asset referenced in projData', () => {
+    projData.forEach(p => {
+      // buildURL() never fails for a typo, so check the file exists
+      expect(Object.keys(assets)).toContain(`/src/assets/${p.image.src}`)
+    })
   })
 })

@@ -22,7 +22,7 @@
     </div>
     <div class="relative mt-8 lg:mt-0">
       <div class="rounded-3xl overflow-hidden aspect-4/5">
-        <img class="w-full h-full object-cover object-[54%_center]" :src="buildURL('landingpage/portrait.jpg')" />
+        <img class="w-full h-full object-cover object-[54%_center]" :src="buildURL('landingpage/portrait.jpg')" alt="Portrait of Johannes Schweig, smiling, in a grey linen shirt" />
       </div>
     </div>
   </div>

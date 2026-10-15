@@ -1,5 +1,5 @@
 <template>
-  <component :is='isExternal ? "a" : "router-link"' v-bind='linkAttrs' class='block bg-white border border-zinc-900/10 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden'>
+  <router-link :to='projProps.route' class='block bg-white border border-zinc-900/10 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden'>
     <img :src='buildURL(projProps.image.src)' :alt='projProps.image.alt' class="aspect-16/10 w-full object-cover"/>
     <div class='p-6'>
       <div class="text-xs font-medium tracking-widest text-blue-500 uppercase mb-2">{{ projProps.industry }}</div>
@@ -10,7 +10,7 @@
         <Tag :text="projProps.industry" type="secondary" bg="light"/>
       </div>
     </div>
-  </component>
+  </router-link>
 </template>
 
 <script>
@@ -25,16 +25,6 @@ export default {
     projProps: {
       type: Object,
       required: true
-    }
-  },
-  computed: {
-    isExternal() {
-      return /^https?:\/\//.test(this.projProps.route)
-    },
-    linkAttrs() {
-      return this.isExternal
-        ? { href: this.projProps.route, target: '_blank', rel: 'noopener noreferrer' }
-        : { to: this.projProps.route }
     }
   },
   methods: {
