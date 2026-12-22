@@ -80,7 +80,7 @@ export default {
         { name: "Freelancermap", url: "https://www.freelancermap.de/profil/ux-und-product-consultant" },
         { name: "Malt", url: "https://www.malt.de/profile/johannesschweig" },
         { name: "Junico", url: "https://www.junico.de/freelancer/johannes-118" },
-        { name: "Uplink", url: "https://uplink.tech/" },
+        { name: "Uplink", url: "https://uplink.tech/@johannes-schweig" },
         { name: "ux.stackexchange", url: "https://ux.stackexchange.com/users/110814/nash" }
       ]
     }

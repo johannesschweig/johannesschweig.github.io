@@ -57,7 +57,7 @@
           <Button type="secondary" bg="light" size='sm' text='Malt' href='https://www.malt.de/profile/johannesschweig'>
             <MaltIcon />
           </Button>
-          <Button type="secondary" bg="light" size='sm' text='Uplink' href='https://uplink.tech/'>
+          <Button type="secondary" bg="light" size='sm' text='Uplink' href='https://uplink.tech/@johannes-schweig'>
             <UplinkIcon />
           </Button>
           <Button type="secondary" bg="light" size='sm' text='GitHub' href='https://github.com/johannesschweig'>
